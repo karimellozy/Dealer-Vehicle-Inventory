@@ -1,0 +1,821 @@
+{
+  "info": {
+    "_postman_id": "inventory-api-collection",
+    "name": "Inventory Module API Tests",
+    "description": "Complete API test collection for multi-tenant inventory system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Dealers",
+      "item": [
+        {
+          "name": "1.1 Create Dealer - PREMIUM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Acme Motors\",\n  \"email\": \"acme@example.com\",\n  \"subscriptionType\": \"PREMIUM\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dealers",
+              "host": ["{{base_url}}"],
+              "path": ["dealers"]
+            }
+          },
+          "response": []
+        },
+        {
+        "name": "1.2 Create Dealer - BASIC",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"BASIC Auto\",\n  \"email\": \"BASIC@example.com\",\n  \"subscriptionType\": \"BASIC\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dealers",
+              "host": ["{{base_url}}"],
+              "path": ["dealers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.3 Create Dealer - BASIC (Tenant 2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_2}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Basic Cars\",\n  \"email\": \"basic@example.com\",\n  \"subscriptionType\": \"BASIC\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dealers",
+              "host": ["{{base_url}}"],
+              "path": ["dealers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.4 Get Dealer by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dealers/{{dealer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["dealers", "{{dealer_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.5 Get Dealer - Cross-Tenant (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_2}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dealers/{{dealer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["dealers", "{{dealer_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.6 List All Dealers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dealers",
+              "host": ["{{base_url}}"],
+              "path": ["dealers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.7 List Dealers - Paginated",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dealers?page=0&size=5",
+              "host": ["{{base_url}}"],
+              "path": ["dealers"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.8 List Dealers - Sort by Name",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dealers?sort=name,asc",
+              "host": ["{{base_url}}"],
+              "path": ["dealers"],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "name,asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.9 Update Dealer - Change Subscription",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subscriptionType\": \"BASIC\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dealers/{{dealer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["dealers", "{{dealer_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.10 Update Dealer - Change Name",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Acme Motors\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dealers/{{dealer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["dealers", "{{dealer_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1.11 Delete Dealer",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dealers/{{dealer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["dealers", "{{dealer_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Vehicles",
+      "item": [
+        {
+        "name": "2.1 Create Vehicle - AVAILABLE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dealerId\": \"{{dealer_id}}\",\n  \"model\": \"Toyota Camry 2024\",\n  \"price\": 25000.00,\n  \"status\": \"AVAILABLE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.2 Create Vehicle - SOLD",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dealerId\": \"{{dealer_id}}\",\n  \"model\": \"Honda Civic 2023\",\n  \"price\": 22000.00,\n  \"status\": \"SOLD\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.3 Create Vehicle - ARCHIVED",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dealerId\": \"{{dealer_id}}\",\n  \"model\": \"Ford Focus 2020\",\n  \"price\": 18000.00,\n  \"status\": \"ARCHIVED\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.4 Get Vehicle by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles", "{{vehicle_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.5 Get Vehicle - Cross-Tenant (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_2}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles", "{{vehicle_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.6 List All Vehicles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.7 List Vehicles - Filter by Model",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles?model=Toyota",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"],
+              "query": [
+                {
+                  "key": "model",
+                  "value": "Toyota"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.8 List Vehicles - Filter by Status AVAILABLE",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles?status=AVAILABLE",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "AVAILABLE"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.9 List Vehicles - Filter by Status SOLD",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles?status=SOLD",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "SOLD"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.10 List Vehicles - Filter by Price Range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles?priceMin=20000&priceMax=25000",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"],
+              "query": [
+                {
+                  "key": "priceMin",
+                  "value": "20000"
+                },
+                {
+                  "key": "priceMax",
+                  "value": "25000"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.11 List Vehicles - Filter by Subscription PREMIUM",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles?subscription=PREMIUM",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"],
+              "query": [
+                {
+                  "key": "subscription",
+                  "value": "PREMIUM"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.12 List Vehicles - Filter by Subscription BASIC",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles?subscription=BASIC",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"],
+              "query": [
+                {
+                  "key": "subscription",
+                  "value": "BASIC"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.13 List Vehicles - Combined Filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles?status=AVAILABLE&subscription=PREMIUM&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "AVAILABLE"
+                },
+                {
+                  "key": "subscription",
+                  "value": "PREMIUM"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.14 Update Vehicle - Change Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SOLD\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles", "{{vehicle_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.15 Update Vehicle - Change Price",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 24500.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles", "{{vehicle_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.16 Update Vehicle - Change Model",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"Toyota Camry XLE 2024\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles", "{{vehicle_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2.17 Delete Vehicle",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["vehicles", "{{vehicle_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Admin",
+      "item": [
+        {
+          "name": "3.1 Count Dealers by Subscription (GLOBAL_ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              },
+              {
+                "key": "X-Role",
+                "value": "GLOBAL_ADMIN"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/dealers/countBySubscription",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "dealers", "countBySubscription"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3.2 Admin Endpoint - Missing Role (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/dealers/countBySubscription",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "dealers", "countBySubscription"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Error Cases",
+      "item": [
+        {
+          "name": "4.1 Missing X-Tenant-Id Header (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dealers",
+              "host": ["{{base_url}}"],
+              "path": ["dealers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4.2 Create Dealer - Missing Required Field (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Missing Email Dealer\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/dealers",
+              "host": ["{{base_url}}"],
+              "path": ["dealers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4.3 Get Non-Existent Dealer (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenant_1}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dealers/00000000-0000-0000-0000-000000000000",
+              "host": ["{{base_url}}"],
+              "path": ["dealers", "00000000-0000-0000-0000-000000000000"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "tenant_1",
+      "value": "tenant-1",
+      "type": "string"
+    },
+    {
+      "key": "tenant_2",
+      "value": "tenant-2",
+      "type": "string"
+    },
+    {
+      "key": "dealer_id",
+      "value": "550e8400-e29b-41d4-a716-446655440000",
+      "type": "string"
+    },
+    {
+      "key": "vehicle_id",
+      "value": "550e8400-e29b-41d4-a716-446655440010",
+      "type": "string"
+    }
+  ]
+}
+
